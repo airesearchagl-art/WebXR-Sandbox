@@ -24,6 +24,9 @@ npm run dev
 ```
 
 デフォルトでは `http://localhost:5173` で開発サーバーが起動します。
+この PC からだけ開けます。同じネットワークの機器から開くときだけ `npm run dev -- --host` で起動し、使い終わったら止めてください（外の Wi-Fi では使わない）。
+
+Node.js は 20.19 以上（20 系）または 22.12 以上が必要です。
 
 ビルド確認:
 
@@ -34,7 +37,7 @@ npm run build
 ## Quest Browser 実機で確認する場合の注意
 
 - WebXR (`immersive-vr`) は **HTTPS** または `localhost` でのみ有効になるのが一般的です。Quest 実機から PC の dev server にアクセスする場合、`localhost` は使えないため、HTTPS 配信（トンネリングサービス、または `vite` を HTTPS 設定で起動するなど）が必要になる可能性が高いです。
-- `npm run dev -- --host 0.0.0.0` でLAN内公開はできますが、その場合も `http://` 経由でのWebXR起動は多くの環境でブロックされるため、HTTPS化の検証が別途必要です。
+- `npm run dev -- --host` でLAN内公開はできますが、その場合も `http://` 経由でのWebXR起動は多くの環境でブロックされるため、HTTPS化の検証が別途必要です。
 - Quest Browser は Console が確認しづらいため、重要な状態（`xr.isPresenting` や `inputSources` など）は本 Sandbox のように **画面内 Debug Panel** に表示する方針を取っています。
 - Debug Panel には `sessionstart`/`sessionend`/`inputsourceschange` の発生回数、直近のイベント名、直近のエラーメッセージ、現在のHUD parent、カメラのワールド座標・クォータニオンの短縮表示も含まれます。実機検証時はこれらの値も `docs/findings.md` に記録してください。
 - Debug Panel には左右Controllerごとの `pressed`/`touched`/`value > 0.05` のbutton index一覧、axesの主要値、直近に押されたbutton（handedness/index/value）も表示されます。Quest Touch Plus Controllerのbutton/axes mapping実測に使用してください。
